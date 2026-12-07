@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <title>일학습병행 공동훈련센터 지원단 Codex 업무자동화 실습워크북</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -159,6 +159,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;border:1px solid v
 .graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 .graphs div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sky2);font-size:14.5px}
 .graphs b{color:var(--navy)}
+.figrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin:14px 0;align-items:start}.figrow figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.figrow img{width:100%;display:block}.figrow figcaption{font-size:13px;color:var(--muted);padding:8px 12px}
 .record{display:grid;grid-template-columns:180px 1fr;gap:10px;align-items:center;margin:8px 0}
 .record label{font-weight:700;color:var(--navy)}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.2s;z-index:60;pointer-events:none}
@@ -176,7 +177,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
   .flow .node::after{display:none}
 }
 @media (max-width:640px){
-  .g2,.g3,.g4,.answer,.graphs{grid-template-columns:1fr}
+  .g2,.g3,.g4,.answer,.graphs,.figrow{grid-template-columns:1fr}
   .hero,.content{padding-left:20px;padding-right:20px}
   .footer-nav{padding:16px 20px}
   .progress{display:none}
@@ -215,13 +216,14 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
   <button class="nav" data-go="s5"><span><b>5</b></span>① 서식 없이 요청</button>
   <button class="nav" data-go="s6"><span><b>6</b></span>② AGENTS.md 열어 보기</button>
   <button class="nav" data-go="s7"><span><b>7</b></span>③ 서식 적용·비교</button>
-  <div class="phase"><i></i>실습 3 · 만족도 분석</div>
-  <button class="nav" data-go="s8"><span><b>8</b></span>파일 12개 합치기</button>
-  <button class="nav" data-go="s9"><span><b>9</b></span>그래프 4종·요약</button>
-  <div class="phase"><i></i>실습 4 · 결과 보고 PPT</div>
-  <button class="nav" data-go="s10"><span><b>10</b></span>PPT 만들기·다듬기</button>
+  <div class="phase"><i></i>실습 3 · 블로그 자동화</div>
+  <button class="nav" data-go="s8"><span><b>8</b></span>원고 4편 쓰기</button>
+  <button class="nav" data-go="s9"><span><b>9</b></span>검토·예약·자동화</button>
+  <div class="phase"><i></i>실습 4 · 홍보 포스터</div>
+  <button class="nav" data-go="s10"><span><b>10</b></span>레퍼런스 역설계</button>
+  <button class="nav" data-go="s11"><span><b>11</b></span>HTML → PNG 변환</button>
   <div class="phase"><i></i>FINISH</div>
-  <button class="nav" data-go="s11"><span><b>11</b></span>결과 기록·마무리</button>
+  <button class="nav" data-go="s12"><span><b>12</b></span>결과 기록·마무리</button>
 </aside>
 
 <main>
@@ -230,7 +232,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
   <div class="hero dark">
     <svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg>
     <div class="eyebrow"><span class="tag" style="background:#FFC266;color:#13294B">실습워크북</span><span class="tag light">1인 1PC</span><span class="tag light">14:00~16:00 · 120분</span><span class="tag light">천안 신불당아트센터</span></div>
-    <h1>말로 지시하면 Codex가 문서·데이터·PPT를 끝까지 만듭니다</h1>
+    <h1>말로 지시하면 Codex가 문서·블로그·포스터를 끝까지 만듭니다</h1>
     <p class="lead">오늘은 코드를 직접 짜지 않습니다. 아래 요청문을 복사해 Codex에 붙여 넣고, 결과를 검토하고, 고칠 점을 다시 말로 지시합니다. 체크한 항목과 입력값은 이 브라우저에만 저장됩니다.</p>
   </div>
   <div class="content">
@@ -238,8 +240,8 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
     <div class="grid g4">
       <button class="practice pr1" data-go="s3"><span class="min">15분</span><div class="no">PRACTICE 1</div><h4>업무 폴더 정리</h4><p>파일 28개가 뒤섞인 폴더를 정리 방법 3가지 중 골라 한 번에 정리</p></button>
       <button class="practice pr2" data-go="s5"><span class="min">25분</span><div class="no">PRACTICE 2</div><h4>표준서식 보고서</h4><p>회의메모를 지원단 보고서 표준서식에 맞춘 회의보고서(Word·PDF)로</p></button>
-      <button class="practice pr3" data-go="s8"><span class="min">25분</span><div class="no">PRACTICE 3</div><h4>만족도 조사 분석</h4><p>2026년 월별 조사 파일 12개를 합쳐 높고 낮은 것을 그래프 4종으로</p></button>
-      <button class="practice pr4" data-go="s10"><span class="min">20분</span><div class="no">PRACTICE 4</div><h4>결과 보고 PPT</h4><p>실습 3 분석 결과로 만족도 조사 결과·개선 방향 발표자료 완성</p></button>
+      <button class="practice pr3" data-go="s8"><span class="min">25분</span><div class="no">PRACTICE 3</div><h4>블로그 글쓰기 자동화</h4><p>원천자료로 지원단 블로그 원고 4편 → 검토 → 예약 발행 → 매주 자동 초안</p></button>
+      <button class="practice pr4" data-go="s10"><span class="min">20분</span><div class="no">PRACTICE 4</div><h4>홍보 포스터</h4><p>핀터레스트 레퍼런스 역설계 → HTML 포스터 → PNG 이미지로 저장</p></button>
     </div>
     <h3>Codex에게 일을 맡기는 4단계</h3>
     <div class="flow">
@@ -250,20 +252,20 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
     </div>
     <h3>실습 파일 한 번에 받기</h3>
     <div class="dlbox">
-      <div><b>실습 자료 전체 (실습 1~4)</b><span>1.3MB · 압축을 풀면 <b>지원단_Codex_실습자료</b> 폴더 안에 실습별 폴더가 나옵니다</span></div>
+      <div><b>실습 자료 전체 (실습 1~4)</b><span>1.0MB · 압축을 풀면 <b>지원단_Codex_실습자료</b> 폴더 안에 실습별 폴더가 나옵니다</span></div>
       <a class="btn orange linkbtn" href="downloads/all_practice.zip" download>전체 ZIP 다운로드 ↓</a>
     </div>
     <div class="dlrow">
       <a class="btn linkbtn" href="downloads/practice1_folder.zip" download>① 파일정리 ↓</a>
       <a class="btn linkbtn" href="downloads/practice2_report.zip" download>② 보고서작성 ↓</a>
-      <a class="btn linkbtn" href="downloads/practice3_survey.zip" download>③ 만족도분석 ↓</a>
-      <a class="btn linkbtn" href="downloads/practice4_ppt.zip" download>④ PPT 재료 ↓</a>
+      <a class="btn linkbtn" href="downloads/practice3_blog.zip" download>③ 블로그자동화 ↓</a>
+      <a class="btn linkbtn" href="downloads/practice4_poster.zip" download>④ 홍보포스터 ↓</a>
       <span class="muted mini">각 실습 단계에서도 따로 받을 수 있습니다</span>
     </div>
     <h3>시작 전 확인</h3>
     <label class="check"><input type="checkbox" data-save="pre1"><span>실습 파일을 내려받아 압축을 풀고 바탕화면에 두었다<small>압축 파일 우클릭 → [모두 압축 풀기]</small></span></label>
     <label class="check"><input type="checkbox" data-save="pre2"><span>ChatGPT 계정(Plus 이상 권장) 아이디·비밀번호를 알고 있다</span></label>
-    <label class="check"><input type="checkbox" data-save="pre3"><span>실습 자료의 인물·센터·설문 응답은 모두 교육용 가상 정보임을 확인했다<small>실제 상담 내역·학습근로자 정보 같은 내부 자료는 실습에 넣지 않습니다.</small></span></label>
+    <label class="check"><input type="checkbox" data-save="pre3"><span>실습 자료의 인물·센터·상담 문의·일정은 모두 교육용 가상 정보임을 확인했다<small>실제 상담 내역·학습근로자 정보 같은 내부 자료는 실습에 넣지 않습니다.</small></span></label>
   </div>
   <div class="footer-nav"><span></span><div class="right"><button class="btn primary" data-next>시작하기</button></div></div>
 </section>
@@ -284,7 +286,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
     </div>
     <h3>미리 깔아 두면 좋은 것 · Python</h3>
     <table class="tb plain"><tr><th style="width:180px">항목</th><th>내용</th></tr>
-      <tr><td>왜 필요한가</td><td>엑셀 합치기, 그래프, Word·PPT 만들기를 할 때 Codex가 Python 프로그램을 짜서 실행합니다. 미리 깔려 있으면 Codex가 설치하느라 멈추지 않습니다.</td></tr>
+      <tr><td>왜 필요한가</td><td>엑셀·Word 파일 만들기, 포스터를 PNG로 바꾸기 같은 작업을 할 때 Codex가 Python 프로그램을 짜서 실행합니다. 미리 깔려 있으면 Codex가 설치하느라 멈추지 않습니다.</td></tr>
       <tr><td>설치 방법</td><td>python.org → [Download Python 3.x] → 설치 첫 화면에서 <b>Add python.exe to PATH</b>를 체크 → [Install Now]</td></tr>
       <tr><td>확인</td><td>Codex에게 "Python이 설치돼 있는지 확인해 줘"라고 물어보면 됩니다.</td></tr></table>
     <div class="callout warn"><strong>설치가 막힌 PC:</strong> 기관 PC는 보안 정책 때문에 Microsoft Store나 프로그램 설치가 막혀 있을 수 있습니다. 설치 버튼이 안 눌리면 손을 들어 강사에게 알려 주세요.</div>
@@ -339,10 +341,10 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
   <div class="content">
     <table class="tb"><tr><th>항목</th><th>내용</th></tr>
       <tr><td>프로젝트 폴더</td><td><b>정리전_업무폴더</b></td></tr>
-      <tr><td>들어 있는 파일</td><td>28개 · 이름이 제각각인 월별 만족도 조사 12개, '최종_진짜최종' 공문 4개 버전, 복사본, 사진·캡처, 빈 문서, 회의메모 등</td></tr>
+      <tr><td>들어 있는 파일</td><td>28개 · 블로그 원고·카드뉴스·포스터 시안 같은 홍보 파일, '최종_진짜최종' 공문 4개 버전, 복사본, 사진·캡처, 빈 문서, 회의메모 등</td></tr>
       <tr><td>결과물</td><td>STEP 1 정리 방법 3가지 → STEP 2 고른 방법으로 정리 + 폴더정리_결과.xlsx</td></tr></table>
     <div class="dlbox">
-      <div><b>실습 파일 내려받기</b><span>파일 28개 · 0.7MB · 압축을 풀면 <b>정리전_업무폴더</b>가 나옵니다</span></div>
+      <div><b>실습 파일 내려받기</b><span>파일 28개 · 0.8MB · 압축을 풀면 <b>정리전_업무폴더</b>가 나옵니다</span></div>
       <a class="btn primary linkbtn" href="downloads/practice1_folder.zip" download>ZIP 다운로드 ↓</a>
     </div>
     <p class="muted mini" style="margin:-6px 0 14px">다운로드 → 압축 풀기(우클릭 &gt; 모두 압축 풀기) → 바탕화면으로 옮기기 → Codex [프로젝트 선택]에서 <b>정리전_업무폴더</b> 연결</p>
@@ -459,120 +461,157 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
 
 <!-- ================= S8 ================= -->
 <section class="step" id="s8">
-  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p3">PRACTICE 3</span><span class="tag light">만족도 조사 분석</span><span class="tag time">STEP 1 · 12분</span></div>
-    <h2>달마다 따로 쌓인 조사 파일 12개를 하나로 합칩니다</h2><p class="lead">2026년 1~12월 직무연수 만족도 조사 결과입니다. 달마다 양식이 조금씩 달라 손으로 합치면 오래 걸리는 일을 Codex에게 맡깁니다.</p></div>
+  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p3">PRACTICE 3</span><span class="tag light">블로그 글쓰기 자동화</span><span class="tag time">STEP 1 · 12분</span></div>
+    <h2>원천자료만 주면 지원단 블로그 형식의 원고 4편이 나옵니다</h2><p class="lead">지원단 블로그(blog.naver.com/withhub)에 올라간 글의 공통 구조를 AGENTS.md에 규칙으로 적어 두었습니다. 공문·상담 문의·방문 메모를 주면 1월 4주치 원고를 한 번에 씁니다.</p></div>
   <div class="content">
     <div class="grid g3">
-      <div class="card"><strong>프로젝트 폴더</strong><p><b>실습3_만족도분석</b></p></div>
-      <div class="card"><strong>입력 파일</strong><p>만족도조사_2026 \ 2026년_01월~12월_만족도조사.xlsx (12개)</p></div>
-      <div class="card"><strong>결과물</strong><p>2026년_만족도조사_통합.xlsx → 그래프 4종 → 분석요약.md</p></div>
+      <div class="card"><strong>프로젝트 폴더</strong><p><b>실습3_블로그자동화</b></p></div>
+      <div class="card"><strong>입력 파일</strong><p>AGENTS.md(블로그 규칙) · 블로그_발행일정.xlsx · 원천자료 4개</p></div>
+      <div class="card"><strong>결과물</strong><p>원고/ 폴더에 원고 4편(.md + 붙여넣기용 .html) · 발행일정 상태 '초안 완료'</p></div>
     </div>
     <div class="dlbox">
-      <div><b>실습 파일 내려받기</b><span>엑셀 12개 · 0.1MB · 압축을 풀면 <b>실습3_만족도분석</b> 폴더가 나옵니다</span></div>
-      <a class="btn primary linkbtn" href="downloads/practice3_survey.zip" download>ZIP 다운로드 ↓</a>
+      <div><b>실습 파일 내려받기</b><span>6개 · 0.1MB · 압축을 풀면 <b>실습3_블로그자동화</b> 폴더가 나옵니다</span></div>
+      <a class="btn primary linkbtn" href="downloads/practice3_blog.zip" download>ZIP 다운로드 ↓</a>
     </div>
-    <table class="tb"><tr><th>조사 항목</th><th>내용</th></tr>
-      <tr><td>응답자 정보</td><td>응답번호 · 응답일 · 교육과정명 · 교육장소(서울/천안) · 소속(공동훈련센터 전담자/기업현장교사/HRD담당자)</td></tr>
-      <tr><td>5점 척도 6문항</td><td>교육내용 · 강사 · 교육운영 · 교육시설 · 현업적용 · 전반적만족도</td></tr>
-      <tr><td>주관식</td><td>좋았던 점 · 개선할 점</td></tr></table>
-    <h3>STEP 1 요청문 · 살펴보기</h3>
-    <div class="code"><span class="label">COPY · 살펴보기</span><button class="copy">복사</button>만족도조사_2026 폴더의 엑셀 파일 12개를 열어서
-어떤 데이터인지, 파일마다 다른 점이나 문제점이 뭔지 표로 정리해 줘. 아직 파일은 고치지 마.</div>
-    <div class="callout danger"><strong>숨은 문제 찾기:</strong> 제목 행이 있는 달, 열 이름이 다른 달, "5점"처럼 글자로 적힌 점수, 빈 응답, 중복 응답, 범위를 벗어난 점수(45, 0)가 숨어 있습니다. Codex가 몇 개나 찾는지 보세요.</div>
-    <h3>STEP 1 요청문 · 합치고 정리하기</h3>
-    <div class="code"><span class="label">COPY · 합치기</span><button class="copy">복사</button>12개 파일을 하나로 합쳐서 '2026년_만족도조사_통합.xlsx'로 저장해 줘.
-- 열 이름을 통일하고, '월' 열을 추가해 줘.
-- 점수는 숫자로 바꾸고, 1~5 범위를 벗어난 점수는 그 칸만 비워 줘.
-- 점수가 모두 빈 응답과, 응답번호가 같은 중복 응답은 빼 줘.
-- '정리내역' 시트에 무엇을 몇 건 고쳤는지 적어 줘.
-- 끝나면 원본 건수 → 제외 건수 → 최종 건수를 알려 줘.</div>
-    <label class="check"><input type="checkbox" data-save="d1a"><span>통합 파일이 생겼고 '정리내역' 시트가 있다</span></label>
-    <label class="check"><input type="checkbox" data-save="d1b"><span>최종 건수가 <b>678건</b>인지 확인했다 <small>원본 689건 − 빈 응답 6건 − 중복 5건 = 678건</small></span></label>
+    <table class="tb"><tr><th style="width:120px">발행일</th><th style="width:160px">카테고리</th><th>주제</th><th>원천자료</th></tr>
+      <tr><td>1. 5.(화) 10:00</td><td>공지사항</td><td>1월 직무연수 수강생 모집</td><td>01_직무연수_1월_모집안내.txt</td></tr>
+      <tr><td>1. 12.(화) 10:00</td><td>일학습 FAQ</td><td>12월 원스탑 상담 FAQ</td><td>02_원스탑상담_12월_문의모음.xlsx</td></tr>
+      <tr><td>1. 19.(화) 10:00</td><td>일학습병행, 만나다</td><td>우수 공동훈련센터 방문 프로그램</td><td>03_우수센터_방문프로그램_메모.txt</td></tr>
+      <tr><td>1. 26.(화) 10:00</td><td>알쓸꿀TIP</td><td>승급심사 준비 체크리스트</td><td>04_기업현장교사_승급심사_안내.txt</td></tr></table>
+    <h3>AGENTS.md에 적힌 블로그 규칙 (먼저 열어 보세요)</h3>
+    <table class="tb plain"><tr><th style="width:150px">구분</th><th>규칙</th></tr>
+      <tr><td>첫 문장</td><td>"안녕하세요! 한국기술교육대학교 일학습병행 공동훈련센터 지원단입니다." 고정</td></tr>
+      <tr><td>도입</td><td>"~하다 보면 ~궁금증이 생기는데요." 공감 2~3문장 → 이번 글에서 다룰 내용</td></tr>
+      <tr><td>본문</td><td>소제목 1️⃣ 2️⃣ 3️⃣, 핵심 정보 ✅ 목록, 카테고리별 구성(공지 = 대상·일정·신청 / FAQ = Q&amp;A / 만나다 = 노하우·인터뷰 / TIP = 체크리스트)</td></tr>
+      <tr><td>마무리</td><td>한 줄 요약 + 문의처 + "다음 글에서 더 유익한 소식으로 찾아뵙겠습니다!" + 해시태그 8~10개</td></tr>
+      <tr><td>사실 확인</td><td>원천자료에 없는 내용은 <b>(확인 필요)</b>, 블로그 게시 <b>N</b> 항목·개인 이름은 쓰지 않음</td></tr></table>
+    <div class="callout"><strong>실습 2와 다른 점:</strong> 이번에는 AGENTS.md가 <b>처음부터 폴더 맨 위</b>에 있습니다. 새 채팅을 열면 Codex가 규칙을 자동으로 읽으므로, 요청문은 짧아도 됩니다.</div>
+    <h3>STEP 1 요청문 · 원고 쓰기</h3>
+    <label class="field" for="p3Range">이번에 쓸 원고<small>시간이 부족하면 1편만</small></label>
+    <select id="p3Range" data-field><option value="4" selected>1월 원고 4편 모두</option><option value="1">1월 5일 공지사항 1편만</option></select>
+    <label class="field" for="p3Add"><span class="bl-tag">빈칸</span>모든 글 마무리에 덧붙일 안내 한 줄</label><input type="text" id="p3Add" data-field data-blank placeholder="예: 지원단 홈페이지 일학습도서관에서 더 많은 자료를 만나 보세요">
+    <div class="code big"><span class="label">COPY · 원고 쓰기 (선택값 자동 반영)</span><button class="copy">복사</button><span id="p3Write"></span></div>
+    <div class="callout warn"><strong>확인할 곳:</strong> 02번 상담 문의 중 개인 이름이 들어간 문의(블로그 게시 N)는 FAQ에 빠져야 합니다. 03번 방문기는 원천자료에 연락처가 없어서 <b>(확인 필요)</b>가 붙어야 맞습니다.</div>
+    <label class="check"><input type="checkbox" data-save="b1a"><span>원고/ 폴더에 .md와 .html 원고가 생겼다</span></label>
+    <label class="check"><input type="checkbox" data-save="b1b"><span>.html을 브라우저로 열어 소제목·표·목록이 보이는 것을 확인했다</span></label>
   </div>
   <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>다음 단계</button></div></div>
 </section>
 
 <!-- ================= S9 ================= -->
 <section class="step" id="s9">
-  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p3">PRACTICE 3</span><span class="tag light">그래프 4종 · 요약</span><span class="tag time">STEP 2 · 13분</span></div>
-    <h2>무엇이 높았고 무엇이 낮았는지 그래프 4개로 봅니다</h2><p class="lead">언제, 어떤 과정이, 어떤 항목이 높고 낮았는지 각각 다른 그래프로 확인하고, 낮았던 이유를 주관식 의견에서 찾습니다.</p></div>
+  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p3">PRACTICE 3</span><span class="tag light">검토 · 예약 발행 · 자동화</span><span class="tag time">STEP 2 · 13분</span></div>
+    <h2>사람이 검토하고 예약 발행, 다음 주부터는 자동으로 초안</h2><p class="lead">AI 초안 → 담당자 검토 → 네이버 예약 발행이 한 주의 흐름입니다. 마지막으로 Codex 자동화에 등록해 매주 월요일 아침 초안이 준비되게 합니다.</p></div>
   <div class="content">
-    <div class="graphs">
-      <div><b>① 월별 추이</b> · 꺾은선<br><span class="muted">언제 높았고 낮았나</span></div>
-      <div><b>② 과정별 순위</b> · 가로 막대<br><span class="muted">어떤 과정이 높았고 낮았나</span></div>
-      <div><b>③ 문항별 평균</b> · 막대<br><span class="muted">무엇이 강점이고 약점인가</span></div>
-      <div><b>④ 월 × 문항 히트맵</b> · 색 표<br><span class="muted">언제, 무엇이 낮았나</span></div>
+    <h3>STEP 2 요청문 · 사실 확인 검토표</h3>
+    <div class="code"><span class="label">COPY · 검토표</span><button class="copy">복사</button><span id="p3Check"></span></div>
+    <h3>네이버 블로그 예약 발행 (사람이 하는 단계)</h3>
+    <div class="grid g4">
+      <div class="card tint"><div class="ico c1">1</div><strong>복사</strong><p>원고 .html을 Edge로 열기 → <kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>Ctrl</kbd>+<kbd>C</kbd></p></div>
+      <div class="card tint"><div class="ico c5">2</div><strong>붙여넣기</strong><p>블로그 [글쓰기] → 제목은 따로 입력 → 본문에 붙여넣기 → [이미지: …] 자리에 사진 넣기</p></div>
+      <div class="card tint"><div class="ico c3">3</div><strong>발행 설정</strong><p>오른쪽 위 [발행] → 카테고리 선택 → 해시태그를 태그 칸에 입력</p></div>
+      <div class="card tint"><div class="ico c2">4</div><strong>예약</strong><p>발행 시간 <b>[예약]</b> → 2027. 1. 5. 10:00 → [발행]</p></div>
     </div>
-    <h3>STEP 2 요청문 · 그래프 4종</h3>
-    <label class="field" for="p3Color">그래프 색<small>기관 색에 맞추기</small></label>
-    <select id="p3Color" data-field><option value="한국기술교육대학교 주황(#F39200)·남색(#13294B)">한국기술교육대학교 주황·남색</option><option value="파랑 계열 한 가지 색으로 차분하게">파랑 계열 차분하게</option><option value="흑백 인쇄해도 구분되게 회색 농도와 무늬로">흑백 인쇄용</option></select>
-    <div class="code big"><span class="label">COPY · 그래프 4종 (선택값 자동 반영)</span><button class="copy">복사</button><span id="p3Graph"></span></div>
-    <h3>STEP 2 요청문 · 높음·낮음 요약</h3>
-    <label class="field" for="p3Ask"><span class="bl-tag">빈칸</span>데이터에서 더 알아보고 싶은 것 1가지</label><input type="text" id="p3Ask" data-field data-blank placeholder="예: 소속별로 만족도 차이가 있는지 / 서울과 천안 교육장 차이">
-    <div class="code"><span class="label">COPY · 분석 요약 (빈칸 반영)</span><button class="copy">복사</button><span id="p3Sum"></span></div>
-    <h3>정답 확인 · 이렇게 나오면 맞습니다</h3>
-    <div class="answer">
-      <div><small>연평균 전반적 만족도</small><b>4.07점</b></div>
-      <div><small>최고 / 최저 월</small><b>11월 / 5월</b></div>
-      <div><small>가장 낮은 과정</small><b>훈련비 정산 3.24</b></div>
-      <div><small>강점 / 약점 문항</small><b>강사 / 시설</b></div>
+    <div class="callout danger"><strong>완전 자동 게시는 하지 않습니다.</strong> 네이버 블로그는 자동 게시 기능(API)을 제공하지 않고, 기관 계정 비밀번호를 AI 도구에 맡기는 것도 위험합니다. 자동화는 <b>초안까지</b>, 발행 버튼은 <b>사람이</b> 누릅니다.</div>
+    <h3>STEP 3 · Codex 자동화로 매주 초안 받기</h3>
+    <div class="grid g2">
+      <div><label class="field" for="p3Day">실행 요일</label><select id="p3Day" data-field><option value="월요일" selected>월요일 (발행 전날)</option><option value="금요일">금요일 (다음 주 미리)</option></select></div>
+      <div><label class="field" for="p3Time">실행 시간</label><select id="p3Time" data-field><option value="09:00" selected>09:00</option><option value="13:00">13:00</option><option value="17:00">17:00</option></select></div>
     </div>
-    <p class="muted mini">히트맵에서는 7·8월 교육시설과 3월 교육운영이 특히 낮게 나옵니다. 숫자가 다르면 "정리 기준을 다시 확인해 줘"라고 요청해 보세요.</p>
-    <label class="check"><input type="checkbox" data-save="d2a"><span>그래프 4개 PNG가 생성됐고 한글이 깨지지 않았다</span></label>
-    <label class="check"><input type="checkbox" data-save="d2b"><span>분석요약.md에서 높았던 것·낮았던 것과 대표 의견을 확인했다</span></label>
+    <p class="muted mini" style="margin:4px 0 8px">Codex 왼쪽 메뉴 <b>[자동화]</b> → <b>[새 자동화]</b> → 프로젝트 <b>실습3_블로그자동화</b> 선택 → 일정 지정 → 아래 지시문 붙여넣기 → 저장. (메뉴 이름은 앱 버전에 따라 조금 다를 수 있습니다)</p>
+    <div class="code"><span class="label">COPY · 자동화 지시문 (선택값 자동 반영)</span><button class="copy">복사</button><span id="p3Auto"></span></div>
+    <div class="callout warn"><strong>자동화가 돌아가려면</strong> 정해진 시간에 PC가 켜져 있고 Codex 앱이 로그인돼 있어야 합니다. 원천자료 폴더에 그 주 자료를 넣어 두는 것은 담당자의 몫입니다.</div>
+    <label class="check"><input type="checkbox" data-save="b2a"><span>검토표에서 원천자료와 다른 곳이 없는지 확인했다</span></label>
+    <label class="check"><input type="checkbox" data-save="b2b"><span>예약 발행 순서를 이해했다 (실습 계정이 없으면 화면만 확인)</span></label>
+    <label class="check"><input type="checkbox" data-save="b2c"><span>Codex 자동화에 매주 초안 작성을 등록했다</span></label>
   </div>
   <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>실습 3 완료</button></div></div>
 </section>
 
 <!-- ================= S10 ================= -->
 <section class="step" id="s10">
-  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">결과 보고 PPT</span><span class="tag time">20분</span></div>
-    <h2>분석 결과를 그대로 보고용 발표자료로 바꿉니다</h2><p class="lead">실습 3에서 만든 그래프와 요약을 재료로 씁니다. 실습 3을 끝내지 못했다면 아래 재료 파일로 바로 시작하세요.</p></div>
+  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">홍보 포스터</span><span class="tag time">STEP 1 · 8분</span></div>
+    <h2>잘 만든 포스터를 '규칙'으로 바꿉니다 · 레퍼런스 역설계</h2><p class="lead">핀터레스트에서 마음에 드는 포스터를 고르고, 그림을 베끼는 대신 레이아웃·색·글자 크기 규칙만 뽑아냅니다. 이 규칙에 지원단 내용을 넣어 포스터를 만듭니다.</p></div>
   <div class="content">
-    <div class="grid g2">
-      <div class="card"><strong>실습 3을 끝낸 분</strong><p>실습3_만족도분석 폴더에서 그대로 이어서 요청합니다.</p></div>
-      <div class="card"><strong>재료로 시작하는 분</strong><p>아래 ZIP을 받아 <b>실습4_PPT</b> 폴더를 프로젝트로 연결합니다. 재료 폴더에 그래프 4개·분석요약·통합 엑셀이 있습니다.</p></div>
+    <h3>포스터를 만드는 두 가지 방법</h3>
+    <table class="tb"><tr><th style="width:110px">구분</th><th>A. 이미지 생성 (그림 AI)</th><th>B. HTML로 만들고 PNG로 변환 ← 오늘 실습</th></tr>
+      <tr><td>장점</td><td>일러스트·사진 같은 분위기, 한 번에 완성 이미지, 시안 여러 개를 빨리</td><td>글자·날짜·전화번호가 <b>정확</b>, 로고·색·글꼴 고정, 한 줄만 고치기 쉬움, 크기 바꾸기 쉬움, 다음 달에 재사용</td></tr>
+      <tr><td>단점</td><td>한글 깨짐·오탈자, 날짜·숫자 오류, 로고·색이 매번 달라짐, 부분 수정 어려움, 레퍼런스와 너무 닮으면 저작권 문제</td><td>사실적인 그림은 약함, PNG 변환 단계가 한 번 더, 레퍼런스 수준에 따라 결과가 달라짐</td></tr>
+      <tr><td>추천</td><td>배경 그림·분위기 컷</td><td>모집·행사 안내처럼 <b>정보가 중요한</b> 포스터</td></tr></table>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><strong>프로젝트 폴더</strong><p><b>실습4_홍보포스터</b></p></div>
+      <div class="card"><strong>입력 파일</strong><p>포스터_내용.txt · logo.png · 레퍼런스/reference_sample.png</p></div>
+      <div class="card"><strong>결과물</strong><p>레퍼런스_분석.md → poster.html → poster_1080x1350.png</p></div>
     </div>
     <div class="dlbox">
-      <div><b>PPT 재료 내려받기</b><span>그래프 4개 + 분석요약 + 통합 엑셀 · 0.4MB</span></div>
-      <a class="btn primary linkbtn" href="downloads/practice4_ppt.zip" download>ZIP 다운로드 ↓</a>
+      <div><b>실습 파일 내려받기</b><span>3개 · 0.1MB · 압축을 풀면 <b>실습4_홍보포스터</b> 폴더가 나옵니다</span></div>
+      <a class="btn primary linkbtn" href="downloads/practice4_poster.zip" download>ZIP 다운로드 ↓</a>
     </div>
-    <div class="grid g2">
-      <div><label class="field" for="p4Who">보고 대상</label><select id="p4Who" data-field><option value="지원단장 보고">지원단장 보고</option><option value="팀 내부 공유 회의">팀 내부 공유 회의</option><option value="공동훈련센터 담당자 대상 설명">센터 담당자 대상 설명</option></select></div>
-      <div><label class="field" for="p4Count">슬라이드 수</label><select id="p4Count" data-field><option value="5">5장 (요점만)</option><option value="7" selected>7장 (권장)</option><option value="10">10장 (자세히)</option></select></div>
+    <div class="linkbar">
+      <a class="btn linkbtn" href="https://www.pinterest.com/search/pins/?q=event%20poster%20minimal" target="_blank" rel="noopener">핀터레스트에서 레퍼런스 찾기 ↗</a>
+      <span class="muted mini">마음에 드는 포스터를 캡처(<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>)해 <b>레퍼런스/reference.png</b>로 저장. 막혀 있으면 샘플 사용</span>
     </div>
-    <label class="field" for="p4Msg"><span class="bl-tag">빈칸</span>이 발표에서 꼭 전하고 싶은 메시지 한 줄</label><input type="text" id="p4Msg" data-field data-blank placeholder="예: 훈련비 정산 과정과 여름철 교육장을 먼저 개선해야 한다">
-    <h3>요청문 · PPT 만들기</h3>
-    <div class="code big"><span class="label">COPY · PPT 만들기 (선택값 자동 반영)</span><button class="copy">복사</button><span id="p4Prompt"></span></div>
-    <h3>다듬기 · 한 번에 하나씩</h3>
-    <div class="code"><span class="label">COPY · 다듬기 예시</span><button class="copy">복사</button>그래프 숫자와 슬라이드 본문 숫자가 서로 맞는지 전부 대조해서 표로 보여 주고, 다른 곳은 고쳐 줘.</div>
-    <div class="code"><span class="label">COPY · 다듬기 예시</span><button class="copy">복사</button>슬라이드마다 1분 분량의 발표자 노트를 넣어 줘. 말투는 보고하는 존댓말로 해 줘.</div>
-    <div class="callout warn"><strong>AI가 쓴 '개선 방향'은 제안입니다.</strong> 예산·일정이 걸린 내용은 담당자가 검토한 뒤 확정합니다.</div>
-    <label class="check"><input type="checkbox" data-save="t1"><span>PPT가 생성됐고 그래프 4개가 들어갔다</span></label>
-    <label class="check"><input type="checkbox" data-save="t2"><span>슬라이드 숫자가 분석 결과(4.07점, 11월·5월 등)와 맞는지 확인했다</span></label>
+    <label class="field" for="p4Ref">분석할 레퍼런스</label>
+    <select id="p4Ref" data-field><option value="레퍼런스/reference_sample.png" selected>샘플 레퍼런스 (reference_sample.png)</option><option value="레퍼런스/reference.png">내가 찾은 레퍼런스 (reference.png)</option></select>
+    <h3>STEP 1 요청문 · 역설계</h3>
+    <div class="code big"><span class="label">COPY · 레퍼런스 역설계 (선택값 자동 반영)</span><button class="copy">복사</button><span id="p4RefPrompt"></span></div>
+    <div class="figrow"><figure><img src="assets/wb_reference.png" alt="샘플 레퍼런스 포스터"><figcaption>샘플 레퍼런스 (가상 브랜드, 강사 제작)</figcaption></figure>
+      <div class="card"><strong>역설계로 뽑을 것</strong><p>① 구역 나누기: 큰 숫자 → 2줄 제목 → 띠 부제 → 아래 3칸 정보<br>② 색 3개: 배경 · 주 색 · 포인트 색 (HEX)<br>③ 글자 크기 5단계<br>④ 장식: 큰 원 + 선 원<br><br><b>베끼지 않을 것:</b> 문구, 브랜드명, 그림 그대로</p></div></div>
+    <label class="check"><input type="checkbox" data-save="q1a"><span>레퍼런스_분석.md에 레이아웃·색·글자 위계가 정리됐다</span></label>
   </div>
-  <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>실습 4 완료</button></div></div>
+  <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>다음 단계</button></div></div>
 </section>
 
 <!-- ================= S11 ================= -->
 <section class="step" id="s11">
+  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">HTML → 이미지</span><span class="tag time">STEP 2 · 12분</span></div>
+    <h2>HTML로 포스터를 만들고 PNG 이미지로 저장합니다</h2><p class="lead">글자는 HTML이라 정확하고, 이미지는 브라우저가 찍어 줍니다. 한 번 만든 poster.html은 다음 달 내용만 바꿔 다시 쓸 수 있습니다.</p></div>
+  <div class="content">
+    <label class="field" for="p4Head"><span class="bl-tag">빈칸</span>포스터 큰 제목 (2줄 이내, 짧게)</label><input type="text" id="p4Head" data-field data-blank placeholder="예: AI로 끝내는 행정 실무">
+    <label class="field" for="p4Size">기본 크기</label>
+    <select id="p4Size" data-field><option value="1080×1350 (인스타·블로그 세로)" selected>1080×1350 인스타·블로그 세로</option><option value="1080×1080 (정사각형)">1080×1080 정사각형</option></select>
+    <h3>STEP 2 요청문 · HTML 포스터</h3>
+    <div class="code big"><span class="label">COPY · HTML 포스터 (빈칸 반영)</span><button class="copy">복사</button><span id="p4Html"></span></div>
+    <h3>STEP 3 요청문 · PNG로 변환</h3>
+    <div class="code"><span class="label">COPY · 이미지 변환</span><button class="copy">복사</button>poster.html을 Edge(없으면 Chrome)의 헤드리스 기능으로 열어서
+포스터 크기 그대로 poster.png로 저장해 줘.
+- 글꼴이 다 불러와진 뒤에 찍어 줘.
+- 저장한 PNG를 열어 글자 잘림, 겹침, 깨진 글자가 없는지 확인하고, 있으면 고쳐서 다시 저장해 줘.
+- 포스터_내용.txt와 날짜·장소·연락처가 같은지 표로 대조해 줘.</div>
+    <div class="figrow"><figure><img src="assets/wb_poster.png" alt="완성 예시 포스터"><figcaption>완성 예시 · poster_1080x1350.png</figcaption></figure>
+      <div class="card"><strong>고칠 때는 한 줄씩</strong><p>"신청 기간 글자를 더 크게 해 줘"<br>"주황 원을 조금 작게 해서 제목과 덜 겹치게 해 줘"<br>"맨 아래에 QR 자리를 비워 줘"<br><br>HTML이라 <b>말한 곳만</b> 바뀌고 나머지는 그대로입니다. 고친 뒤 PNG 변환만 다시 요청하면 됩니다.</p></div></div>
+    <h3>도전 · 같은 디자인, 다른 크기</h3>
+    <div class="code"><span class="label">COPY · 크기 바꾸기</span><button class="copy">복사</button>같은 디자인 규칙으로 두 가지를 더 만들어 PNG로 저장해 줘.
+1. 블로그 대표 이미지 1200×630 (가로형, 제목·일시·신청 기간만)
+2. A4 세로 인쇄용 PDF
+파일 이름은 blog_thumbnail_1200x630.png, poster_A4.pdf로 해 줘.</div>
+    <div class="callout good"><strong>실습 3과 연결:</strong> 만든 대표 이미지를 1월 5일 공지 글의 [이미지: …] 자리에 넣으면 블로그 글 한 편이 완성됩니다.</div>
+    <div class="callout warn"><strong>외부에 올리기 전:</strong> 레퍼런스와 지나치게 닮지 않았는지, 날짜·연락처가 원문과 같은지 사람이 마지막으로 확인합니다.</div>
+    <label class="check"><input type="checkbox" data-save="q2a"><span>poster.png가 생성됐고 글자가 잘리지 않았다</span></label>
+    <label class="check"><input type="checkbox" data-save="q2b"><span>날짜·장소·연락처를 포스터_내용.txt와 대조했다</span></label>
+  </div>
+  <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>실습 4 완료</button></div></div>
+</section>
+
+<!-- ================= S12 ================= -->
+<section class="step" id="s12">
   <div class="hero dark"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag" style="background:#FFC266;color:#13294B">FINISH</span><span class="tag light">결과 기록</span></div>
     <h2>오늘 만든 결과를 기록하고 우리 팀 업무에 적용해 봅니다</h2><p class="lead">아래 기록은 이 브라우저에만 저장됩니다. [인쇄·PDF] 버튼으로 워크북 전체를 저장할 수 있습니다.</p></div>
   <div class="content">
-    <div class="record"><label for="rec1">가장 유용했던 실습</label><input type="text" id="rec1" data-field placeholder="예: 만족도 조사 12개 합치기 - 연수마다 1시간 절약 예상"></div>
-    <div class="record"><label for="rec2">AGENTS.md에 넣을 우리 팀 규칙</label><input type="text" id="rec2" data-field placeholder="예: 컨설팅 결과보고서는 '센터 현황 → 주요 이슈 → 권고 → 후속 조치' 순서"></div>
-    <div class="record"><label for="rec3">우리 팀 적용 아이디어</label><textarea id="rec3" data-field placeholder="예: 직무연수 회차별 만족도 결과보고서 자동 작성, 컨설팅 메모 → 결과보고서 초안"></textarea></div>
+    <div class="record"><label for="rec1">가장 유용했던 실습</label><input type="text" id="rec1" data-field placeholder="예: 블로그 원고 자동화 - 한 편에 반나절 걸리던 초안이 10분"></div>
+    <div class="record"><label for="rec2">AGENTS.md에 넣을 우리 팀 규칙</label><input type="text" id="rec2" data-field placeholder="예: 인스타 게시글은 3줄 요약 + 해시태그 5개, 이모지는 2개까지"></div>
+    <div class="record"><label for="rec3">우리 팀 적용 아이디어</label><textarea id="rec3" data-field placeholder="예: 매주 블로그 초안 자동화, 모집 포스터 템플릿을 달마다 재사용, 컨설팅 메모 → 결과보고서 초안"></textarea></div>
     <h3>지원단 업무별 적용 아이디어</h3>
     <div class="grid g3">
-      <div class="card"><div class="ico c1">컨</div><strong>진단·컨설팅</strong><p>현장 메모 → 컨설팅 결과보고서 초안, 센터별 이력 엑셀 취합</p></div>
-      <div class="card"><div class="ico c5">연</div><strong>직무연수(아카데미)</strong><p>회차별 만족도 분석 → 환류 보고서·PPT, 수료 현황 집계</p></div>
-      <div class="card"><div class="ico c3">상</div><strong>원스탑 상담</strong><p>상담 유형 분류·월별 통계표, 자주 묻는 질문 → FAQ 초안</p></div>
-      <div class="card"><div class="ico c2">성</div><strong>성과·실적 관리</strong><p>센터별 실적 엑셀 여러 개 합치기, 연말 실적보고 표 작성</p></div>
-      <div class="card"><div class="ico c4">홍</div><strong>홍보·정보 제공</strong><p>지침 공지 요약 → 월간포커스·뉴스레터 초안, 카드뉴스 문구</p></div>
+      <div class="card"><div class="ico c4">홍</div><strong>홍보·블로그</strong><p>주 1회 블로그 원고 자동 초안, 지난 글 → 카드뉴스·인스타 문구, 월간 발행계획표</p></div>
+      <div class="card"><div class="ico c5">연</div><strong>직무연수(아카데미)</strong><p>회차별 모집 포스터·대표 이미지 템플릿, 모집 공지 글, 수료 현황 집계</p></div>
+      <div class="card"><div class="ico c3">상</div><strong>원스탑 상담</strong><p>상담 문의 유형 분류 → 월간 일학습 FAQ 원고, 자주 묻는 질문 답변 초안</p></div>
+      <div class="card"><div class="ico c1">컨</div><strong>진단·컨설팅</strong><p>현장 메모 → 컨설팅 결과보고서 초안, 우수센터 사례 → '일학습병행, 만나다' 원고</p></div>
+      <div class="card"><div class="ico c2">성</div><strong>성과·실적 관리</strong><p>센터별 실적 엑셀 합치기, 연말 실적보고 표·인포그래픽</p></div>
       <div class="card"><div class="ico c1">행</div><strong>행정·공문</strong><p>표준서식 공문·회의보고서, 출장 정산표, 업무 폴더 정리 규칙화</p></div>
     </div>
     <div class="callout good"><strong>오늘의 원칙 세 가지:</strong> 원본은 지키고 사본으로 작업한다 · 계획을 먼저 보고 승인한다 · 결과는 원본과 대조해 사람이 확정한다.</div>
-    <div class="callout danger"><strong>실제 업무에 쓸 때:</strong> 상담 내역, 학습근로자 명단처럼 개인정보가 담긴 파일은 비식별화한 뒤 사용하고, 기관의 생성형 AI 이용 지침을 따릅니다.</div>
+    <div class="callout danger"><strong>실제 업무에 쓸 때:</strong> 상담 내역, 학습근로자 명단처럼 개인정보가 담긴 파일은 비식별화한 뒤 사용하고, 기관의 생성형 AI 이용 지침을 따릅니다. 블로그·포스터는 게시 전에 담당자가 사실과 초상권을 확인합니다.</div>
   </div>
   <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn green" id="finishBtn">실습 완료</button></div></div>
 </section>
@@ -615,7 +654,7 @@ function promptP1(){
 
 - 먼저 원본 전체를 '_원본백업' 폴더에 복사
 - 삭제 없이 이동·이름 변경만
-- 월별 만족도 조사 파일 이름은 '2026년_01월_만족도조사.xlsx' 형식으로 통일
+- 블로그 원고·포스터 시안은 '20261113_블로그_11월FAQ.docx'처럼 '날짜_종류_내용' 형식으로 통일
 - 추가 규칙: ${BL('p1Rule','추가로 원하는 정리 규칙')}
 - 끝나면 정리된 폴더 구조와 '폴더정리_결과.xlsx'(원래 이름 / 새 이름 / 옮긴 위치)를 보여 줘`;}
 function promptP2Rule(){
@@ -630,44 +669,50 @@ function promptP2(){
 - 메모에 없는 담당·기한은 '(확인 필요)'로 적어 줘.
 - '회의보고서_2차_서식적용.docx'와 PDF로 저장해 줘.
 - 다 되면 회의보고서_1차.docx와 달라진 점을 표로 비교해 줘.`;}
-function promptP3Graph(){
-  return `2026년_만족도조사_통합.xlsx로 만족도가 높았던 것과 낮았던 것을 알 수 있게 그래프 4개를 PNG로 만들어 줘.
+function promptP3Write(){
+  const n=v('p3Range')||'4';
+  const what=n==='1'?'블로그_발행일정.xlsx의 1월 5일 공지사항 원고 1편을':'블로그_발행일정.xlsx에 있는 1월 원고 4편을';
+  return `${what} AGENTS.md 규칙대로 써 줘.
 
-① 월별 전반적 만족도 추이 (꺾은선, 최고·최저 달 표시, 연평균 점선)
-② 교육과정별 평균 만족도 순위 (가로 막대, 상위 3개·하위 3개 색 구분, 응답 수 표시)
-③ 문항별 평균 점수 (막대, 가장 높은 문항·낮은 문항 강조)
-④ 월 × 문항 만족도 히트맵 (낮을수록 빨간색, 칸마다 숫자 표시)
+- 재료는 원천자료 폴더의 파일만 사용해 줘. 없는 내용은 지어내지 말고 (확인 필요)로 표시해 줘.
+- 마무리 문의처 아래에 이 안내를 한 줄 넣어 줘: ${BL('p3Add','모든 글에 덧붙일 안내 한 줄')}
+- 원고/ 폴더에 .md와 붙여넣기용 .html을 같은 이름으로 저장해 줘.
+- 발행일정의 상태를 '초안 완료'로 바꿔 줘.
+- 끝나면 원고별 글자 수와 (확인 필요) 표시 개수를 표로 알려 줘.`;}
+function promptP3Check(){
+  return `원고/ 폴더의 원고를 원천자료와 한 줄씩 대조해서 '원고_검토표.xlsx'를 만들어 줘.
 
-- 색: ${v('p3Color')||'한국기술교육대학교 주황·남색'}
-- 한글이 깨지지 않게 맑은 고딕을 써 줘.
-- 파일 이름은 '그래프1_월별추이.png'처럼 번호를 붙여 줘.
-- 다 만들면 그래프 4개를 화면에 보여 줘.`;}
-function promptP3Sum(){
-  return `그래프와 통합 데이터를 보고 '분석요약.md'를 만들어 줘.
+- 열: 원고 / 항목(날짜·장소·숫자·연락처·신청 방법) / 원고 내용 / 원천자료 내용 / 일치(O·X) / 조치
+- 블로그 게시 N 항목이나 개인 이름이 들어갔는지도 확인해 줘.
+- 두 번째 시트에 원고마다 제목 후보 3개를 제안해 줘.
+- 다른 곳이 있으면 원고는 고치지 말고 검토표에만 표시해 줘.`;}
+function promptP3Auto(){
+  return `매주 ${v('p3Day')||'월요일'} ${v('p3Time')||'09:00'}에 실행:
+블로그_발행일정.xlsx에서 이번 주 화요일에 발행할 원고 중 상태가 '미작성'인 것을 찾아
+AGENTS.md 규칙대로 원천자료 폴더의 자료로 초안을 써서 원고/ 폴더에 .md와 .html로 저장하고,
+상태를 '초안 완료'로 바꿔 줘.
+원천자료가 없으면 아무것도 만들지 말고 '원천자료 필요'라고만 상태에 적어 줘.
+작업이 끝나면 만든 파일 이름과 (확인 필요) 개수를 알려 줘.`;}
+function promptP4Ref(){
+  return `${v('p4Ref')||'레퍼런스/reference_sample.png'} 포스터를 분석해서 디자인 규칙을 '레퍼런스_분석.md'로 정리해 줘.
 
-1. 만족도가 높았던 것 3가지, 낮았던 것 3가지 (숫자 포함)
-2. 강점 문항과 약점 문항
-3. 낮았던 과정·시기의 '개선할 점' 의견 중 대표 의견 3개씩
-4. 추가로 알아볼 것: ${BL('p3Ask','더 알아보고 싶은 것')}
-5. 데이터 정리 내역 (원본 → 제외 → 최종 건수)
+1. 레이아웃: 화면을 위에서부터 몇 구역으로 나눴는지, 구역별 위치(%)와 역할
+2. 색: 배경 · 주 색 · 포인트 색 · 보조 색의 HEX 값과 쓰임
+3. 글자: 크기 순서(가장 큰 것부터 5단계), 굵기, 줄 간격, 정렬선
+4. 장식: 도형, 선, 여백 쓰는 방식
+5. 우리 적용 계획: 포스터_내용.txt의 내용을 어느 구역에 넣을지, 색은 지원단 남색(#01346B)·주황(#DE7A02)·파랑(#0A60BC)으로 바꿔서
 
-숫자는 통합 데이터에서 다시 계산해서 그래프와 맞는지 확인해 줘.`;}
-function promptP4(){
-  const n=v('p4Count')||'7';
-  const flow={'5':'표지, 조사 개요, 높았던 것·낮았던 것, 주요 의견, 개선 방향',
-              '7':'표지, 조사 개요, 월별 만족도 추이, 과정별 결과, 문항별 강점·약점, 주요 의견, 2027년 개선 방향',
-              '10':'표지, 조사 개요, 데이터 정리 과정, 월별 만족도 추이, 과정별 결과, 문항별 강점·약점, 월×문항 히트맵, 주요 의견, 2027년 개선 방향, 향후 일정'}[n];
-  return `분석 결과(그래프 4개, 분석요약.md, 통합 엑셀)로
-「2026년 직무연수 만족도 조사 결과 및 개선 방향」 PPT를 ${n}장으로 만들어 줘.
+레퍼런스의 문구, 브랜드명, 그림은 가져오지 마. 규칙만 뽑아 줘.`;}
+function promptP4Html(){
+  return `레퍼런스_분석.md의 규칙으로 포스터_내용.txt를 포스터로 만들어 줘.
 
-- 보고 대상: ${v('p4Who')||'지원단장 보고'}
-- 순서: ${flow}
-- 그래프 4개를 알맞은 슬라이드에 넣어 줘.
-- 핵심 메시지: ${BL('p4Msg','꼭 전하고 싶은 메시지')}
-- 16:9 비율, 색은 한국기술교육대학교 주황(#F39200)·남색(#13294B), 글꼴은 맑은 고딕
-- 한 슬라이드에 글은 3~4줄 이내로, 숫자는 크게 보여 줘.
-- 파일 이름은 '2026년_직무연수_만족도조사_결과보고.pptx'로 저장하고,
-  다 만들면 슬라이드별로 무엇을 넣었는지 표로 알려 줘.`;}
+- poster.html 한 파일, 크기 ${v('p4Size')||'1080×1350'} 고정
+- 큰 제목: ${BL('p4Head','포스터 큰 제목')}
+- 넣을 정보: 과정명, 일시, 장소, 대상, 정원·비용, 신청 기간·방법, 문의처 (포스터_내용.txt 그대로)
+- 왼쪽 위에 logo.png, 글꼴은 맑은 고딕 또는 Noto Sans KR
+- 색은 레퍼런스_분석.md의 우리 적용 색만 사용
+- 날짜·숫자·전화번호는 원문에서 한 글자도 바꾸지 마.
+- 다 만들면 브라우저로 열어 보여 줘.`;}
 
 function renderAll(){
   put('#agentsPrompt',agentsPrompt());
@@ -675,9 +720,11 @@ function renderAll(){
   put('#p1Prompt',promptP1());
   put('#p2RulePrompt',promptP2Rule());
   put('#p2Prompt',promptP2());
-  put('#p3Graph',promptP3Graph());
-  put('#p3Sum',promptP3Sum());
-  put('#p4Prompt',promptP4());
+  put('#p3Write',promptP3Write());
+  put('#p3Check',promptP3Check());
+  put('#p3Auto',promptP3Auto());
+  put('#p4RefPrompt',promptP4Ref());
+  put('#p4Html',promptP4Html());
   $$('[data-blank]').forEach(el=>el.classList.toggle('ok',!!el.value.trim()));
 }
 function hydrate(){
@@ -719,7 +766,7 @@ $$('.copy').forEach(b=>b.onclick=async()=>{
 $('#printBtn').onclick=()=>window.print();
 $('#resetBtn').onclick=()=>{if(confirm('체크와 입력값을 모두 지울까요?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
 $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
-$('#finishBtn').onclick=()=>{if(!state.done.includes('s11'))state.done.push('s11');save();progress();toast('수고하셨습니다! 실습을 모두 마쳤습니다.')};
+$('#finishBtn').onclick=()=>{if(!state.done.includes('s12'))state.done.push('s12');save();progress();toast('수고하셨습니다! 실습을 모두 마쳤습니다.')};
 const q=new URLSearchParams(location.search).get('step');
 go(q&&ids.includes(q)?q:state.current);
 })();
