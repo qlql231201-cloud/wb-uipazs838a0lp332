@@ -219,9 +219,9 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
   <div class="phase"><i></i>실습 3 · 블로그 자동화</div>
   <button class="nav" data-go="s8"><span><b>8</b></span>원고 4편 쓰기</button>
   <button class="nav" data-go="s9"><span><b>9</b></span>검토·예약·자동화</button>
-  <div class="phase"><i></i>실습 4 · 예방 포스터</div>
-  <button class="nav" data-go="s10"><span><b>10</b></span>사례 정리·역설계</button>
-  <button class="nav" data-go="s11"><span><b>11</b></span>HTML → PNG 변환</button>
+  <div class="phase"><i></i>실습 4 · 예방 안내서</div>
+  <button class="nav" data-go="s10"><span><b>10</b></span>사례집 정리</button>
+  <button class="nav" data-go="s11"><span><b>11</b></span>안내서 작성·대조</button>
   <div class="phase"><i></i>FINISH</div>
   <button class="nav" data-go="s12"><span><b>12</b></span>결과 기록·마무리</button>
 </aside>
@@ -232,7 +232,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
   <div class="hero dark">
     <svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg>
     <div class="eyebrow"><span class="tag" style="background:#FFC266;color:#13294B">실습워크북</span><span class="tag light">1인 1PC</span><span class="tag light">14:00~16:00 · 120분</span><span class="tag light">천안 신불당아트센터</span></div>
-    <h1>말로 지시하면 Codex가 문서·블로그·포스터를 끝까지 만듭니다</h1>
+    <h1>말로 지시하면 Codex가 문서·블로그·안내서를 끝까지 만듭니다</h1>
     <p class="lead">오늘은 코드를 직접 짜지 않습니다. 아래 요청문을 복사해 Codex에 붙여 넣고, 결과를 검토하고, 고칠 점을 다시 말로 지시합니다. 체크한 항목과 입력값은 이 브라우저에만 저장됩니다.</p>
   </div>
   <div class="content">
@@ -241,7 +241,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
       <button class="practice pr1" data-go="s3"><span class="min">15분</span><div class="no">PRACTICE 1</div><h4>업무 폴더 정리</h4><p>파일 28개가 뒤섞인 폴더를 정리 방법 3가지 중 골라 한 번에 정리</p></button>
       <button class="practice pr2" data-go="s5"><span class="min">25분</span><div class="no">PRACTICE 2</div><h4>표준서식 보고서</h4><p>회의메모를 지원단 보고서 표준서식에 맞춘 회의보고서(Word·PDF)로</p></button>
       <button class="practice pr3" data-go="s8"><span class="min">25분</span><div class="no">PRACTICE 3</div><h4>블로그 글쓰기 자동화</h4><p>원천자료로 지원단 블로그 원고 4편 → 검토 → 예약 발행 → 매주 자동 초안</p></button>
-      <button class="practice pr4" data-go="s10"><span class="min">20분</span><div class="no">PRACTICE 4</div><h4>부정훈련 예방 포스터</h4><p>사례집 10개 사례 → 예방 포인트 → HTML 포스터 → PNG 이미지</p></button>
+      <button class="practice pr4" data-go="s10"><span class="min">20분</span><div class="no">PRACTICE 4</div><h4>부정훈련 예방 안내서</h4><p>사례집 10개 사례 → 사례 정리 → Word 예방 안내서 → 사실 대조</p></button>
     </div>
     <h3>Codex에게 일을 맡기는 4단계</h3>
     <div class="flow">
@@ -259,7 +259,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
       <a class="btn linkbtn" href="downloads/practice1_folder.zip" download>① 파일정리 ↓</a>
       <a class="btn linkbtn" href="downloads/practice2_report.zip" download>② 보고서작성 ↓</a>
       <a class="btn linkbtn" href="downloads/practice3_blog.zip" download>③ 블로그자동화 ↓</a>
-      <a class="btn linkbtn" href="downloads/practice4_poster.zip" download>④ 예방포스터 ↓</a>
+      <a class="btn linkbtn" href="downloads/practice4_guide.zip" download>④ 예방안내서 ↓</a>
       <span class="muted mini">각 실습 단계에서도 따로 받을 수 있습니다</span>
     </div>
     <h3>시작 전 확인</h3>
@@ -286,7 +286,7 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
     </div>
     <h3>미리 깔아 두면 좋은 것 · Python</h3>
     <table class="tb plain"><tr><th style="width:180px">항목</th><th>내용</th></tr>
-      <tr><td>왜 필요한가</td><td>엑셀·Word 파일 만들기, 포스터를 PNG로 바꾸기 같은 작업을 할 때 Codex가 Python 프로그램을 짜서 실행합니다. 미리 깔려 있으면 Codex가 설치하느라 멈추지 않습니다.</td></tr>
+      <tr><td>왜 필요한가</td><td>엑셀·Word·PDF 파일 만들기, PDF 읽기 같은 작업을 할 때 Codex가 Python 프로그램을 짜서 실행합니다. 미리 깔려 있으면 Codex가 설치하느라 멈추지 않습니다.</td></tr>
       <tr><td>설치 방법</td><td>python.org → [Download Python 3.x] → 설치 첫 화면에서 <b>Add python.exe to PATH</b>를 체크 → [Install Now]</td></tr>
       <tr><td>확인</td><td>Codex에게 "Python이 설치돼 있는지 확인해 줘"라고 물어보면 됩니다.</td></tr></table>
     <div class="callout warn"><strong>설치가 막힌 PC:</strong> 기관 PC는 보안 정책 때문에 Microsoft Store나 프로그램 설치가 막혀 있을 수 있습니다. 설치 버튼이 안 눌리면 손을 들어 강사에게 알려 주세요.</div>
@@ -530,19 +530,25 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
 
 <!-- ================= S10 ================= -->
 <section class="step" id="s10">
-  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">부정·부실훈련 예방 포스터</span><span class="tag time">STEP 1 · 9분</span></div>
-    <h2>사례집에서 예방 포인트를 뽑고, 포스터 규칙을 정합니다</h2><p class="lead">직업능력심사평가원 「보고 듣고 배우는 부정훈련 사례집」의 사례 10개를 공동훈련센터가 바로 점검할 수 있는 예방 포인트로 정리합니다. 이어서 잘 만든 포스터의 디자인 규칙을 뽑아 둡니다.</p></div>
+  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">부정·부실훈련 예방 안내서</span><span class="tag time">STEP 1 · 8분</span></div>
+    <h2>사례집의 사례 10개를 예방 포인트로 정리합니다</h2><p class="lead">직업능력심사평가원 「보고 듣고 배우는 부정훈련 사례집」을 Codex가 읽고, 공동훈련센터가 바로 점검할 수 있는 표로 바꿉니다. 이 표가 다음 단계 예방 안내서의 재료가 됩니다.</p></div>
   <div class="content">
     <div class="grid g3">
-      <div class="card"><strong>프로젝트 폴더</strong><p><b>실습4_예방포스터</b></p></div>
-      <div class="card"><strong>입력 파일</strong><p>사례집/보고 듣고 배우는 부정훈련 사례집.pdf · logo.png · 레퍼런스/reference_sample.png</p></div>
-      <div class="card"><strong>결과물</strong><p>사례정리.xlsx → 레퍼런스_분석.md → poster.png (다음 단계)</p></div>
+      <div class="card"><strong>프로젝트 폴더</strong><p><b>실습4_예방안내서</b></p></div>
+      <div class="card"><strong>입력 파일</strong><p>AGENTS.md · 사례집/보고 듣고 배우는 부정훈련 사례집.pdf · logo.png</p></div>
+      <div class="card"><strong>결과물</strong><p>사례정리.xlsx → 예방 안내서 Word·PDF (다음 단계)</p></div>
     </div>
     <div class="dlbox">
-      <div><b>실습 파일 내려받기</b><span>로고 · 샘플 레퍼런스 · 0.1MB · 압축을 풀면 <b>실습4_예방포스터</b> 폴더가 나옵니다</span></div>
-      <a class="btn primary linkbtn" href="downloads/practice4_poster.zip" download>ZIP 다운로드 ↓</a>
+      <div><b>실습 파일 내려받기</b><span>AGENTS.md · 로고 · 압축을 풀면 <b>실습4_예방안내서</b> 폴더가 나옵니다</span></div>
+      <a class="btn primary linkbtn" href="downloads/practice4_guide.zip" download>ZIP 다운로드 ↓</a>
     </div>
     <div class="callout warn"><strong>사례집 PDF는 ZIP에 없습니다.</strong> 발행처(직업능력심사평가원)의 무단 복사·전재 금지 안내가 있어 공개 워크북에는 올리지 않았습니다. 교육장 PC에는 강사가 <b>사례집</b> 폴더에 미리 넣어 둡니다. 없으면 손을 들어 알려 주세요.</div>
+    <h3>먼저 AGENTS.md를 열어 봅니다</h3>
+    <table class="tb"><tr><th style="width:150px">항목</th><th>AGENTS.md에 적힌 규칙</th></tr>
+      <tr><td>대상과 목적</td><td>공동훈련센터 전담자·Off-JT 교·강사 · <b>미리 알리고 스스로 점검</b>하게 돕는 문서 (적발·처벌 안내 아님)</td></tr>
+      <tr><td>자료 사용</td><td>근거는 사례집만 · 문장을 그대로 옮기지 않고 쉬운 말로 요약 · 일학습병행에 맞는지 모르면 <b>(확인 필요)</b></td></tr>
+      <tr><td>안내서 구성</td><td>표지 → 활용법 → 한눈에 보는 예방 영역 → 사례별 예방 포인트 → 자가 점검표 → 문의처 → 출처</td></tr>
+      <tr><td>형식</td><td>Word + PDF · 맑은 고딕 · 제목 남색 #01346B · 강조 주황 #DE7A02 · "~합니다" 안내체</td></tr></table>
     <table class="tb"><tr><th style="width:110px">사례</th><th>유형</th><th>사례</th><th>유형</th></tr>
       <tr><td>01</td><td>장소 미준수</td><td>06</td><td>훈련내용 미준수</td></tr>
       <tr><td>02</td><td>재료 구매 강요</td><td>07</td><td>교강사 폭언·자리 이탈</td></tr>
@@ -552,56 +558,37 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
     <h3>STEP 1 요청문 · 사례 정리</h3>
     <label class="field" for="p4Who"><span class="bl-tag">빈칸</span>예방 안내를 받을 대상</label><input type="text" id="p4Who" data-field data-blank placeholder="예: 공동훈련센터 전담자와 Off-JT 담당 교·강사">
     <div class="code big"><span class="label">COPY · 사례 정리 (빈칸 반영)</span><button class="copy">복사</button><span id="p4Case"></span></div>
-    <div class="callout"><strong>확인할 곳:</strong> 사례는 10개, 사례마다 2쪽씩 사례집 12~31쪽에 있습니다. 사례집은 직업훈련기관 대상 자료라서, 일학습병행에 그대로 맞지 않는 부분은 Codex가 <b>(확인 필요)</b>로 표시했는지 보세요.</div>
-    <h3>포스터를 만드는 두 가지 방법</h3>
-    <table class="tb"><tr><th style="width:110px">구분</th><th>A. 이미지 생성 (그림 AI)</th><th>B. HTML로 만들고 PNG로 변환 ← 오늘 실습</th></tr>
-      <tr><td>장점</td><td>일러스트·사진 같은 분위기, 한 번에 완성 이미지, 시안 여러 개를 빨리</td><td>사례·규정 문구가 <b>정확</b>, 로고·색·글꼴 고정, 한 줄만 고치기 쉬움, 크기 바꾸기 쉬움, 다음 안내물에 재사용</td></tr>
-      <tr><td>단점</td><td>한글 깨짐·오탈자, 내용 오류, 로고·색이 매번 달라짐, 부분 수정 어려움, 레퍼런스와 너무 닮으면 저작권 문제</td><td>사실적인 그림은 약함, PNG 변환 단계가 한 번 더, 레퍼런스 수준에 따라 결과가 달라짐</td></tr>
-      <tr><td>추천</td><td>배경 그림·분위기 컷</td><td>예방 안내·모집처럼 <b>정보가 중요한</b> 포스터</td></tr></table>
-    <h3>STEP 2 요청문 · 레퍼런스 역설계</h3>
-    <div class="linkbar">
-      <a class="btn linkbtn" href="https://www.pinterest.com/search/pins/?q=infographic%20poster%20checklist" target="_blank" rel="noopener">핀터레스트에서 레퍼런스 찾기 ↗</a>
-      <span class="muted mini">핀터레스트는 <b>로그인(무료 가입)</b>해야 검색 결과가 보입니다. 마음에 드는 포스터를 캡처(<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>)해 <b>레퍼런스/reference.png</b>로 저장. 계정이 없거나 막혀 있으면 샘플 사용</span>
-    </div>
-    <label class="field" for="p4Ref">분석할 레퍼런스</label>
-    <select id="p4Ref" data-field><option value="레퍼런스/reference_sample.png" selected>샘플 레퍼런스 (reference_sample.png)</option><option value="레퍼런스/reference.png">내가 찾은 레퍼런스 (reference.png)</option></select>
-    <div class="code"><span class="label">COPY · 레퍼런스 역설계 (선택값 자동 반영)</span><button class="copy">복사</button><span id="p4RefPrompt"></span></div>
-    <div class="figrow"><figure><img src="assets/wb_reference.png" alt="샘플 레퍼런스 포스터"><figcaption>샘플 레퍼런스 (가상 브랜드, 강사 제작)</figcaption></figure>
-      <div class="card"><strong>역설계로 뽑을 것</strong><p>① 구역 나누기: 큰 숫자 → 2줄 제목 → 띠 부제 → 아래 정보 칸<br>② 색 3개: 배경 · 주 색 · 포인트 색 (HEX)<br>③ 글자 크기 5단계<br>④ 장식: 큰 원 + 선 원<br><br><b>베끼지 않을 것:</b> 문구, 브랜드명, 그림 그대로</p></div></div>
-    <label class="check"><input type="checkbox" data-save="q1a"><span>사례정리.xlsx에 사례 10개와 포스터 묶음이 정리됐다</span></label>
-    <label class="check"><input type="checkbox" data-save="q1b"><span>레퍼런스_분석.md에 레이아웃·색·글자 위계가 정리됐다</span></label>
+    <div class="callout"><strong>확인할 곳:</strong> 사례는 10개, 사례마다 2쪽씩 사례집 12~31쪽에 있습니다. '예방 영역'이 6개 안팎으로 묶였는지, 사례집 문장을 길게 그대로 옮기지 않았는지 보세요.</div>
+    <label class="check"><input type="checkbox" data-save="q1a"><span>AGENTS.md에서 대상·자료 사용 원칙·안내서 구성을 확인했다</span></label>
+    <label class="check"><input type="checkbox" data-save="q1b"><span>사례정리.xlsx에 사례 10개와 예방 영역이 정리됐다</span></label>
   </div>
   <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>다음 단계</button></div></div>
 </section>
 
 <!-- ================= S11 ================= -->
 <section class="step" id="s11">
-  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">HTML → 이미지</span><span class="tag time">STEP 2 · 11분</span></div>
-    <h2>예방 포스터를 HTML로 만들고 PNG 이미지로 저장합니다</h2><p class="lead">사례 문구는 HTML이라 정확하고, 이미지는 브라우저가 찍어 줍니다. 같은 규칙으로 A4 예방 안내문까지 만들면 공동훈련센터에 바로 보낼 수 있습니다.</p></div>
+  <div class="hero"><svg class="wave" viewBox="0 0 420 140" aria-hidden="true"><path d="M0 110 C70 60 140 140 210 90 S350 40 420 70 L420 140 L0 140Z" fill="#1F5AA6" opacity=".10"/><path d="M0 125 C80 85 160 135 240 105 S360 75 420 95 L420 140 L0 140Z" fill="#F39200" opacity=".14"/><path d="M0 70 C90 30 170 100 260 60 S380 30 420 40" fill="none" stroke="#F39200" stroke-width="2" opacity=".45"/></svg><div class="eyebrow"><span class="tag p4">PRACTICE 4</span><span class="tag light">Word 안내서 · 사실 대조</span><span class="tag time">STEP 2 · 12분</span></div>
+    <h2>예방 안내서를 Word·PDF로 만들고 사례집과 대조합니다</h2><p class="lead">구성과 말투는 AGENTS.md가, 내용은 사례정리.xlsx가 정합니다. 마지막으로 사례집 쪽 번호와 대조해 틀린 곳과 (확인 필요)를 찾습니다.</p></div>
   <div class="content">
-    <label class="field" for="p4Head"><span class="bl-tag">빈칸</span>포스터 큰 제목 (2줄 이내, 짧게)</label><input type="text" id="p4Head" data-field data-blank placeholder="예: 부정·부실훈련 예방 체크">
-    <label class="field" for="p4Size">기본 크기</label>
-    <select id="p4Size" data-field><option value="1080×1350 (인스타·블로그 세로)" selected>1080×1350 인스타·블로그 세로</option><option value="1080×1080 (정사각형)">1080×1080 정사각형</option></select>
-    <h3>STEP 3 요청문 · HTML 포스터</h3>
-    <div class="code big"><span class="label">COPY · HTML 포스터 (빈칸 반영)</span><button class="copy">복사</button><span id="p4Html"></span></div>
-    <h3>STEP 4 요청문 · PNG로 변환</h3>
-    <div class="code"><span class="label">COPY · 이미지 변환</span><button class="copy">복사</button>poster.html을 Edge(없으면 Chrome)의 헤드리스 기능으로 열어서
-포스터 크기 그대로 poster.png로 저장해 줘.
-- 글꼴이 다 불러와진 뒤에 찍어 줘.
-- 저장한 PNG를 열어 글자 잘림, 겹침, 깨진 글자가 없는지 확인하고, 있으면 고쳐서 다시 저장해 줘.
-- 포스터 문구가 사례정리.xlsx·사례집 내용과 다른 곳이 없는지 표로 대조해 줘.</div>
-    <div class="figrow"><figure><img src="assets/wb_poster.png" alt="완성 예시 포스터"><figcaption>완성 예시 · poster_1080x1350.png</figcaption></figure>
-      <div class="card"><strong>고칠 때는 한 줄씩</strong><p>"05 기록 칸 문구를 더 짧게 해 줘"<br>"주황 원을 조금 작게 해서 제목과 덜 겹치게 해 줘"<br>"맨 아래에 지원단 문의처 자리를 만들어 줘"<br><br>HTML이라 <b>말한 곳만</b> 바뀌고 나머지는 그대로입니다. 고친 뒤 PNG 변환만 다시 요청하면 됩니다.</p></div></div>
-    <h3>도전 · 같은 규칙으로 A4 예방 안내문</h3>
-    <div class="code"><span class="label">COPY · 예방 안내문</span><button class="copy">복사</button>같은 디자인 규칙으로 공동훈련센터에 보낼 A4 세로 1쪽 '예방안내문_A4.pdf'를 만들어 줘.
-- 위: 제목 '사례로 보는 부정·부실훈련 예방 안내'와 한 줄 소개
-- 가운데: 사례정리.xlsx의 사례 10개 표 (사례 / 유형 / 무엇이 문제였나 / 예방 포인트)
+    <label class="field" for="p4Title"><span class="bl-tag">빈칸</span>안내서 제목</label><input type="text" id="p4Title" data-field data-blank placeholder="예: 사례로 보는 부정·부실훈련 예방 안내서">
+    <h3>STEP 2 요청문 · 예방 안내서</h3>
+    <div class="code big"><span class="label">COPY · 예방 안내서 (빈칸 반영)</span><button class="copy">복사</button><span id="p4Guide"></span></div>
+    <div class="figrow"><figure><img src="assets/wb_guide.png" alt="예방 안내서 예시 쪽"><figcaption>완성 예시 · 부정훈련_예방안내서.pdf 3쪽 (사례별 예방 포인트)</figcaption></figure>
+      <div class="card"><strong>완성 예시 (6쪽)</strong><p>1쪽 표지<br>2쪽 활용법 · 한눈에 보는 예방 영역 6개<br>3~5쪽 사례 10개: 무엇이 문제였나 / 이렇게 예방합니다 / 점검 질문 / 사례집 쪽<br>6쪽 자가 점검표(예·아니오·확인 필요) · 문의처 · 출처<br><br><b>고칠 때는 한 줄씩:</b> "사례 07 예방 문장을 더 쉽게 바꿔 줘", "점검표에 비고 칸을 추가해 줘"</p></div></div>
+    <h3>STEP 3 요청문 · 사실 대조</h3>
+    <div class="code"><span class="label">COPY · 사실 대조</span><button class="copy">복사</button>부정훈련_예방안내서.docx의 내용을 사례집 PDF와 대조해서 '사실대조표.xlsx'로 만들어 줘.
+- 열: 사례 / 안내서의 예방 포인트 / 사례집 쪽 / 사례집과 일치 / 일학습병행 확인 / 비고
+- 사례집과 다르거나 사례집에 없는 내용이 있으면 표시하고 안내서도 고쳐 줘.
+- 일학습병행에 그대로 맞는지 모르는 것은 '확인 필요'로 적고, 개수를 알려 줘.</div>
+    <div class="callout warn"><strong>배포하기 전:</strong> 사례집은 일반 직업훈련기관 대상 자료입니다. 합반·정원·확정자 신고처럼 일학습병행 기준이 다를 수 있는 부분과 문의처 (확인 필요)는 담당자가 채운 뒤 보냅니다.</div>
+    <h3>도전 · 센터 게시용 한 장 요약</h3>
+    <div class="code"><span class="label">COPY · 한 장 요약</span><button class="copy">복사</button>안내서와 같은 색·글꼴로 센터에 붙여 둘 A4 세로 1쪽 '예방안내_한장요약.pdf'를 만들어 줘.
+- 가운데: 사례 10개 표 (사례 / 유형 / 무엇이 문제였나 / 예방 포인트)
 - 아래: '이번 달 우리 센터 자가 점검' 체크 8문항
 - 맨 아래에 출처(직업능력심사평가원 사례집 재구성)를 적어 줘.</div>
-    <div class="callout good"><strong>업무로 이어 가기:</strong> 사례정리.xlsx와 이 규칙이 있으면 다음 사례집이 나와도 같은 방식으로 포스터·안내서를 다시 만들 수 있습니다. 지원단이 계획 중인 <b>사례집 활용 예방 안내서</b>의 초안이 됩니다.</div>
-    <div class="callout warn"><strong>배포하기 전:</strong> 사례집은 직업훈련기관 대상 자료입니다. 일학습병행 기준과 다른 내용이 없는지, 레퍼런스와 지나치게 닮지 않았는지 담당자가 마지막으로 확인합니다.</div>
-    <label class="check"><input type="checkbox" data-save="q2a"><span>poster.png가 생성됐고 글자가 잘리지 않았다</span></label>
-    <label class="check"><input type="checkbox" data-save="q2b"><span>포스터 문구를 사례정리·사례집과 대조했다</span></label>
+    <div class="callout good"><strong>업무로 이어 가기:</strong> AGENTS.md와 사례정리.xlsx가 있으면 다음 사례집이 나와도 같은 요청문으로 안내서를 다시 만들 수 있습니다. 지원단이 계획 중인 <b>사례집 활용 예방 안내서</b>의 초안입니다.</div>
+    <label class="check"><input type="checkbox" data-save="q2a"><span>부정훈련_예방안내서.docx와 PDF가 만들어졌다</span></label>
+    <label class="check"><input type="checkbox" data-save="q2b"><span>사실대조표로 사례집과 대조하고 (확인 필요)를 확인했다</span></label>
   </div>
   <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn primary" data-next>실습 4 완료</button></div></div>
 </section>
@@ -620,11 +607,11 @@ kbd{display:inline-block;border:1px solid #C9D8E4;border-bottom-width:2px;border
       <div class="card"><div class="ico c5">연</div><strong>직무연수(아카데미)</strong><p>모집 공지 글·포스터 템플릿, 수료 현황 집계</p></div>
       <div class="card"><div class="ico c3">상</div><strong>원스탑 상담</strong><p>상담 문의 유형 분류 → 월간 일학습 FAQ 원고, 자주 묻는 질문 답변 초안</p></div>
       <div class="card"><div class="ico c1">컨</div><strong>진단·컨설팅</strong><p>현장 메모 → 컨설팅 결과보고서 초안, 우수센터 사례 → '일학습병행, 만나다' 원고</p></div>
-      <div class="card"><div class="ico c2">품</div><strong>훈련품질관리</strong><p>부정훈련 사례집 → 센터 배포용 예방 포스터·안내서, 점검 질문표</p></div>
+      <div class="card"><div class="ico c2">품</div><strong>훈련품질관리</strong><p>부정훈련 사례집 → 센터 배포용 예방 안내서, 자가 점검표</p></div>
       <div class="card"><div class="ico c1">행</div><strong>행정·공문</strong><p>표준서식 공문·회의보고서, 출장 정산표, 업무 폴더 정리 규칙화</p></div>
     </div>
     <div class="callout good"><strong>오늘의 원칙 세 가지:</strong> 원본은 지키고 사본으로 작업한다 · 계획을 먼저 보고 승인한다 · 결과는 원본과 대조해 사람이 확정한다.</div>
-    <div class="callout danger"><strong>실제 업무에 쓸 때:</strong> 상담 내역, 학습근로자 명단처럼 개인정보가 담긴 파일은 비식별화한 뒤 사용하고, 기관의 생성형 AI 이용 지침을 따릅니다. 블로그·포스터·안내서는 게시 전에 담당자가 사실·출처·초상권을 확인합니다.</div>
+    <div class="callout danger"><strong>실제 업무에 쓸 때:</strong> 상담 내역, 학습근로자 명단처럼 개인정보가 담긴 파일은 비식별화한 뒤 사용하고, 기관의 생성형 AI 이용 지침을 따릅니다. 블로그·안내서는 게시 전에 담당자가 사실·출처·초상권을 확인합니다.</div>
   </div>
   <div class="footer-nav"><button class="btn" data-prev>이전</button><div class="right"><button class="btn green" id="finishBtn">실습 완료</button></div></div>
 </section>
@@ -709,33 +696,22 @@ AGENTS.md 규칙대로 원천자료 폴더의 자료로 초안을 써서 원고/
 function promptP4Case(){
   return `사례집 폴더의 PDF에서 '주요 부정훈련사례' 10개를 읽고 '사례정리.xlsx'로 정리해 줘.
 
-- 열: 사례 번호 / 쪽 / 유형 / 제목 / 무엇이 문제였나(1줄) / 예방 포인트(사례집 Q&A 요약, 1줄) / 공동훈련센터 점검 질문 / 포스터 묶음
+- 열: 사례 번호 / 쪽 / 유형 / 제목 / 무엇이 문제였나(1줄) / 예방 포인트(사례집 Q&A 요약, 1줄) / 공동훈련센터 점검 질문 / 예방 영역
 - 예방 안내를 받을 대상: ${BL('p4Who','예방 안내를 받을 대상')}
-- '포스터 묶음'은 비슷한 사례끼리 6개 이내로 묶어 줘. (예: 장소, 합반, 교·강사 …)
-- 사례집 문장을 그대로 옮기지 말고 짧게 요약해 줘.
-- 사례집은 직업훈련기관 대상 자료야. 일학습병행에 그대로 맞는지 모르는 내용은 (확인 필요)로 표시해 줘.
-- 마지막 시트에 출처(직업능력심사평가원 「보고 듣고 배우는 부정훈련 사례집」, 2024)를 적어 줘.`;}
-function promptP4Ref(){
-  return `${v('p4Ref')||'레퍼런스/reference_sample.png'} 포스터를 분석해서 디자인 규칙을 '레퍼런스_분석.md'로 정리해 줘.
+- '예방 영역'은 비슷한 사례끼리 6개 이내로 묶어 줘. (예: 장소, 합반, 교·강사 …)
+- 두 번째 시트에 예방 영역별 '꼭 지킬 것' 한 줄과 관련 사례 번호를 정리해 줘.
+- 마지막 시트에 출처(직업능력심사평가원 「보고 듣고 배우는 부정훈련 사례집」, 2024)를 적어 줘.
+- 나머지 규칙은 AGENTS.md를 따라 줘.`;}
+function promptP4Guide(){
+  return `사례정리.xlsx로 공동훈련센터에 보낼 예방 안내서를 만들어 줘.
 
-1. 레이아웃: 화면을 위에서부터 몇 구역으로 나눴는지, 구역별 위치(%)와 역할
-2. 색: 배경 · 주 색 · 포인트 색 · 보조 색의 HEX 값과 쓰임
-3. 글자: 크기 순서(가장 큰 것부터 5단계), 굵기, 줄 간격, 정렬선
-4. 장식: 도형, 선, 여백 쓰는 방식
-5. 우리 적용 계획: 사례정리.xlsx의 포스터 묶음을 어느 구역에 넣을지, 색은 지원단 남색(#01346B)·주황(#DE7A02)·파랑(#0A60BC)으로 바꿔서
-
-레퍼런스의 문구, 브랜드명, 그림은 가져오지 마. 규칙만 뽑아 줘.`;}
-function promptP4Html(){
-  return `레퍼런스_분석.md의 규칙으로 부정·부실훈련 예방 포스터를 만들어 줘.
-
-- poster.html 한 파일, 크기 ${v('p4Size')||'1080×1350'} 고정
-- 큰 제목: ${BL('p4Head','포스터 큰 제목')}
-- 내용: 사례정리.xlsx의 '포스터 묶음'마다 한 칸씩, 칸마다 짧은 문구 2줄 + 해당 사례 번호
-- 맨 아래 출처: 직업능력심사평가원 「보고 듣고 배우는 부정훈련 사례집」(2024) 재구성
-- 왼쪽 위에 logo.png, 글꼴은 맑은 고딕 또는 Noto Sans KR
-- 색은 레퍼런스_분석.md의 우리 적용 색만 사용
-- 사례집 그림은 쓰지 말고, 사례집에 없는 내용은 넣지 마.
-- 다 만들면 브라우저로 열어 보여 줘.`;}
+- 파일: 부정훈련_예방안내서.docx (같은 이름의 PDF도 저장)
+- 제목: ${BL('p4Title','안내서 제목')}
+- 구성·글꼴·색·말투는 AGENTS.md의 '안내서 구성'과 '형식'을 그대로 따라 줘.
+- 사례마다 [무엇이 문제였나 / 이렇게 예방합니다 / 점검 질문 / 사례집 쪽]을 한 표로 보여 줘.
+- 자가 점검표는 사례정리.xlsx의 점검 질문 10개로, 칸은 예 / 아니오 / 확인 필요.
+- 표지에 logo.png를 넣고, 문의처는 (확인 필요)로 비워 둬.
+- 다 만들면 PDF를 열어 표가 쪽 사이에서 잘리지 않았는지 확인해 줘.`;}
 
 function renderAll(){
   put('#agentsPrompt',agentsPrompt());
@@ -747,8 +723,7 @@ function renderAll(){
   put('#p3Check',promptP3Check());
   put('#p3Auto',promptP3Auto());
   put('#p4Case',promptP4Case());
-  put('#p4RefPrompt',promptP4Ref());
-  put('#p4Html',promptP4Html());
+  put('#p4Guide',promptP4Guide());
   $$('[data-blank]').forEach(el=>el.classList.toggle('ok',!!el.value.trim()));
 }
 function hydrate(){
